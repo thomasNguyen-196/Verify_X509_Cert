@@ -1,0 +1,36 @@
+(.venv) nguyentung@Nguyens-MacBook-Air-5 Verify_X509_Cert % python main.py
+======================================================================
+XÁC MINH CHỮ KÝ SỐ RSA CỦA CHỨNG CHỈ X.509
+======================================================================
+
+[BƯỚC 1] Giải mã chữ ký bằng khóa công khai của CA
+  Công thức: decrypted = signature^e mod n
+  Đang tính toán...
+  ✓ Hoàn thành
+
+  Kết quả giải mã (hex): 1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff003031300d060960864801650304020105000420d306217f7a74d994f0dd8b5ff61dd1d0e2020da2025d315e764b662d99fe9227
+
+[BƯỚC 2] Phân tích cấu trúc PKCS#1 v1.5
+  Độ dài: 509 ký tự hex = 254 bytes
+  ⚠ Không bắt đầu với 0x00 0x01
+
+  Hash trích xuất (32 bytes cuối):
+    d306217f7a74d994f0dd8b5ff61dd1d0e2020da2025d315e764b662d99fe9227
+
+[BƯỚC 3] So sánh hash
+  Hash từ chữ ký: d306217f7a74d994f0dd8b5ff61dd1d0e2020da2025d315e764b662d99fe9227
+  Hash thân cert:  d306217f7a74d994f0dd8b5ff61dd1d0e2020da2025d315e764b662d99fe9227
+
+======================================================================
+✓✓✓ KẾT QUẢ: CHỨNG CHỈ HỢP LỆ ✓✓✓
+======================================================================
+
+Giải thích:
+  • Chữ ký được giải mã thành công bằng khóa công khai của CA
+  • Hash trích xuất từ chữ ký khớp với hash của thân chứng chỉ
+  • Chứng minh rằng chứng chỉ này thực sự được CA ký
+  • Nội dung chứng chỉ không bị thay đổi sau khi ký
+
+======================================================================
+HOÀN TẤT QUÁ TRÌNH XÁC MINH
+======================================================================
